@@ -24,6 +24,12 @@ namespace Tetris
             InitializeComponent();
         }
 
+        public Color GetRandomColor()
+        {
+            Random rand = new Random();
+            return Color.FromArgb(rand.Next(256), rand.Next(256), rand.Next(256));
+        }
+
         private void Form1_Load(object sender, EventArgs e)
         {
             game            = Game.Singleton;
@@ -100,7 +106,9 @@ namespace Tetris
 
         private void DrawDiagram(Graphics graphics)
         {
-            var depen       = new Pen(Color.Red, 4);        // Pen
+            var randomColor = GetRandomColor();
+
+            var depen       = new Pen(randomColor, 4);        // Pen
             var nowPos      = game.NowPosition;             // Point
             int blockNum    = game.BlockNum;
             int turnNum     = game.Turn;
@@ -124,10 +132,10 @@ namespace Tetris
         {
             switch (e.KeyCode)
             {
-                case Keys.Right:case Keys.D:     MoveRight();    return;
-                case Keys.Left: case Keys.A:     MoveLeft();     return;
-                case Keys.Down: case Keys.S:     MoveDown();     return;    // 한번에 한번씩 내려감
-                case Keys.Space:                 MoveTurn();     return;    //= 회전
+                case Keys.Right:case Keys.D:     MoveRight();     return;
+                case Keys.Left: case Keys.A:     MoveLeft();      return;
+                case Keys.Down: case Keys.S:     MoveDown();      return;    // 한번에 한번씩 내려감
+                case Keys.Space:                 MoveTurn();      return;    //= 회전
                 case Keys.Enter:                 MoveSuperDown(); return;    // 한번에 다 내려감
             }
         }

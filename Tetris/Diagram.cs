@@ -7,8 +7,6 @@ using System.Threading.Tasks;
 
 namespace Tetris
 { 
-    // 도형 모양 정의
-    // 도형 돌리기
     internal class Diagram
     {
         public int X         { get; private set; }
@@ -28,7 +26,7 @@ namespace Tetris
             X            = GameRule.START_X;
             Y            = GameRule.START_Y;
             BlockNum     = rand.Next() % 7;
-            Turn         = rand.Next() % 4;  // 0,1,2,3
+            Turn         = rand.Next() % 4;
         }
 
         public void MoveLeft()

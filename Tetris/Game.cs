@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 
 namespace Tetris
 {
-    // 게임의 상태를 관리하는 클래스
     internal class Game
     {
         //private readonly static Game _instance = new Game();
